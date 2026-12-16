@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Petualangan Pecahan — Media Interaktif</title>
+<style>
+:root{--navy:#19345b;--blue:#2878c8;--sky:#eaf5ff;--yellow:#ffd45a;--pink:#ff8fa3;--green:#39a879;--ink:#20324a}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:var(--ink);background:linear-gradient(135deg,#e8f6ff,#fff6d9);min-height:100vh}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:12px 18px;font-weight:700;transition:.18s}
+button:hover{transform:translateY(-2px);filter:brightness(1.04)}button:focus{outline:3px solid #ffbf47;outline-offset:2px}
+.primary{background:var(--blue);color:white}.secondary{background:#e5effa;color:var(--navy)}.yellow{background:var(--yellow);color:#543d00}.green{background:var(--green);color:white}
+header{background:var(--navy);color:white;padding:13px 5vw;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:.3px}.top-actions{display:flex;gap:8px;flex-wrap:wrap}.top-actions button{padding:9px 12px;font-size:13px}
+main{max-width:1050px;margin:25px auto;padding:0 18px}.screen{display:none;background:#ffffffed;border:1px solid #d7e7f5;border-radius:24px;padding:clamp(20px,4vw,42px);box-shadow:0 14px 35px #1d47701a;min-height:480px}.screen.active{display:block}
+.hero{text-align:center;background:radial-gradient(circle at 50% 20%,#fff 0,#e5f4ff 55%,#d6eaff 100%);overflow:hidden}
+.planet{font-size:64px;line-height:1.25}.hero h1{font-size:clamp(32px,6vw,58px);color:var(--navy);margin:8px 0}.hero p{font-size:18px}
+.tag{display:inline-block;background:#fff0b8;color:#735500;border-radius:99px;padding:7px 13px;font-weight:700;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:22px 0}
+.menu-card{background:#f0f7ff;border:2px solid #d5e9fa;border-radius:18px;padding:18px;text-align:left;min-height:125px}
+.menu-card strong{display:block;font-size:18px;margin:8px 0}.menu-card span{font-size:28px}
+h2{color:var(--navy);font-size:clamp(25px,4vw,36px);margin:0 0 14px}h3{color:var(--navy)}
+p,li{line-height:1.65;font-size:17px}.muted{color:#60758e}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:22px}.row.spread{justify-content:space-between}
+.visual{display:flex;justify-content:center;align-items:center;gap:25px;flex-wrap:wrap;background:#f5faff;border-radius:18px;padding:22px;margin:18px 0}
+.pizza{width:160px;height:160px;border-radius:50%;background:conic-gradient(#f8c34d 0 25%,#e9a72c 25% 26%,#f8c34d 26% 50%,#e9a72c 50% 51%,#f8c34d 51% 75%,#e9a72c 75% 76%,#f8c34d 76%);border:8px solid #b66a25;position:relative;box-shadow:inset 0 0 0 5px #ffe49a}
+.pizza.half{background:conic-gradient(#f8c34d 0 50%,#d7e5f4 50% 100%)}
+.pizza.quarter{background:conic-gradient(#f8c34d 0 25%,#d7e5f4 25% 100%)}
+.pizza.threequarter{background:conic-gradient(#f8c34d 0 75%,#d7e5f4 75% 100%)}
+.fraction{font-size:44px;font-weight:800;color:var(--blue);display:inline-flex;flex-direction:column;align-items:center;line-height:1.05;vertical-align:middle;margin:0 8px}
+.fraction .bar{height:4px;width:45px;background:currentColor;margin:4px 0}
+.callout{background:#fff8dc;border-left:5px solid var(--yellow);padding:14px 18px;border-radius:12px;margin:16px 0}
+.answer-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:18px 0}
+.answer-list button{background:#edf5ff;border:2px solid #cfe3f8;color:var(--navy);font-size:19px}
+.answer-list button.correct{background:#dff7eb;border-color:#39a879}.answer-list button.wrong{background:#ffe5e8;border-color:#e77b8b}
+.feedback{min-height:54px;padding:12px;border-radius:12px;background:#f1f6fb;margin-top:12px;font-weight:700}
+.progress{height:8px;background:#e1ebf5;border-radius:99px;overflow:hidden;margin:15px 0}.progress span{display:block;height:100%;background:var(--green);width:0}
+footer{text-align:center;color:#61748a;padding:18px;font-size:13px}
+audio{width:min(100%,420px)}
+@media(max-width:600px){header{padding:12px 16px}.screen{min-height:0}.pizza{width:130px;height:130px}.top-actions{width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">🍕 PETUALANGAN PECAHAN</div>
+  <div class="top-actions">
+    <button class="secondary" onclick="go('menu')">⌂ Menu</button>
+    <button class="secondary" onclick="toggleAudio()">♫ Suara</button>
+  </div>
+</header>
+<main>
+<section id="home" class="screen active hero">
+  <div class="planet">🗺️ 🍕 ⭐</div>
+  <span class="tag">MATEMATIKA • KELAS V SD</span>
+  <h1>Petualangan Pecahan</h1>
+  <p>Jelajahi dunia pecahan dan selesaikan setiap misi!</p>
+  <div class="visual"><div class="pizza half"></div><div><div class="fraction"><span>1</span><span class="bar"></span><span>2</span></div><strong>Belajar dengan gambar yang menyenangkan</strong></div></div>
+  <button class="primary" onclick="go('menu')">MULAI PETUALANGAN ➜</button>
+  <p class="muted">Media interaktif • klik tombol untuk menjelajah</p>
+</section>
+
+<section id="menu" class="screen">
+  <span class="tag">PETA PETUALANGAN</span><h2>Pilih Misi Belajarmu</h2>
+  <p>Pelajari materi secara berurutan, amati contoh, lalu selesaikan kuis.</p>
+  <div class="grid">
+    <button class="menu-card" onclick="go('guide')"><span>📘</span><strong>Petunjuk &amp; Tujuan</strong><small>Cara menggunakan media</small></button>
+    <button class="menu-card" onclick="go('mission1')"><span>🍕</span><strong>Misi 1: Kenali Pecahan</strong><small>Pembilang, penyebut, pecahan senilai</small></button>
+    <button class="menu-card" onclick="go('mission2')"><span>➕</span><strong>Misi 2: Penjumlahan</strong><small>Penyebut sama dan berbeda</small></button>
+    <button class="menu-card" onclick="go('mission3')"><span>➖</span><strong>Misi 3: Pengurangan</strong><small>Penyebut sama dan berbeda</small></button>
+    <button class="menu-card" onclick="go('try')"><span>🧠</span><strong>Ayo Coba!</strong><small>Contoh interaktif</small></button>
+    <button class="menu-card" onclick="startQuiz()"><span>🏆</span><strong>Misi Akhir / Kuis</strong><small>Uji pemahamanmu</small></button>
+    <button class="menu-card" onclick="go('summary')"><span>🌟</span><strong>Rangkuman</strong><small>Ingat kembali materi</small></button>
+  </div>
+  <div class="row"><button class="primary" onclick="go('guide')">Mulai dari Petunjuk ➜</button></div>
+</section>
+
+<section id="guide" class="screen">
+  <span class="tag">SEBELUM MEMULAI</span><h2>Petunjuk dan Tujuan Pembelajaran</h2>
+  <h3>Petunjuk penggunaan</h3>
+  <ol><li>Tekan tombol menu untuk memilih materi.</li><li>Pelajari materi dan amati gambar pecahan.</li><li>Tekan tombol jawaban pada latihan dan kuis.</li><li>Baca umpan balik setelah memilih jawaban.</li><li>Gunakan tombol Menu untuk kembali ke peta.</li></ol>
+  <h3>Tujuan pembelajaran</h3>
+  <ul><li>Mengenali pembilang dan penyebut.</li><li>Memahami pecahan senilai.</li><li>Menjumlahkan pecahan berpenyebut sama dan berbeda.</li><li>Mengurangkan pecahan berpenyebut sama dan berbeda.</li></ul>
+  <div class="row"><button class="primary" onclick="go('mission1')">Lanjut ke Misi 1 ➜</button></div>
+</section>
+
+<section id="mission1" class="screen">
+  <span class="tag">MISI 1 • KENALI PECAHAN</span><h2>Bagian dari Satu Keseluruhan</h2>
+  <p><b>Pecahan</b> adalah bilangan yang menyatakan bagian dari suatu keseluruhan. Sebuah benda dibagi menjadi beberapa bagian yang sama besar.</p>
+  <div class="visual"><div class="pizza half"></div><div><div class="fraction"><span>1</span><span class="bar"></span><span>2</span></div><p>Satu dari dua bagian sama besar.</p></div></div>
+  <div class="grid">
+    <div class="callout"><h3>Pembilang</h3><div class="fraction"><span>1</span><span class="bar"></span><span>2</span></div><p>Angka di atas. Menunjukkan banyak bagian yang diambil.</p></div>
+    <div class="callout"><h3>Penyebut</h3><div class="fraction"><span>1</span><span class="bar"></span><span>2</span></div><p>Angka di bawah. Menunjukkan jumlah seluruh bagian sama besar.</p></div>
+  </div>
+  <h3>Pecahan senilai</h3>
+  <p>Pecahan senilai memiliki nilai yang sama meskipun bentuk angkanya berbeda.</p>
+  <div class="visual"><div><div class="pizza half"></div><b>1/2</b></div><div style="font-size:30px">=</div><div><div class="pizza quarter" style="background:conic-gradient(#f8c34d 0 25%,#d7e5f4 25% 50%,#f8c34d 50% 75%,#d7e5f4 75%)"></div><b>2/4</b></div></div>
+  <div class="callout">Ingat: <b>1/2 = 2/4 = 4/8</b>. Nilainya sama!</div>
+  <div class="row"><button class="primary" onclick="go('mission2')">Lanjut ke Misi 2 ➜</button></div>
+</section>
+
+<section id="mission2" class="screen">
+  <span class="tag">MISI 2 • GABUNGKAN BAGIAN</span><h2>Penjumlahan Pecahan</h2>
+  <h3>Penyebut sama</h3><p>Jumlahkan pembilang, sedangkan penyebut tetap.</p>
+  <div class="visual"><div class="fraction"><span>1</span><span class="bar"></span><span>5</span></div><b>+</b><div class="fraction"><span>2</span><span class="bar"></span><span>5</span></div><b>=</b><div class="fraction"><span>3</span><span class="bar"></span><span>5</span></div></div>
+  <div class="callout">Contoh: <b>1/5 + 2/5 = 3/5</b></div>
+  <h3>Penyebut berbeda</h3><p>Samakan penyebut terlebih dahulu dengan mencari pecahan senilai, kemudian jumlahkan pembilang.</p>
+  <div class="visual"><div class="fraction"><span>1</span><span class="bar"></span><span>2</span></div><b>+</b><div class="fraction"><span>1</span><span class="bar"></span><span>4</span></div><b>=</b><div class="fraction"><span>2</span><span class="bar"></span><span>4</span></div><b>+</b><div class="fraction"><span>1</span><span class="bar"></span><span>4</span></div><b>=</b><div class="fraction"><span>3</span><span class="bar"></span><span>4</span></div></div>
+  <div class="callout">Contoh: <b>1/2 + 1/4 = 2/4 + 1/4 = 3/4</b></div>
+  <div class="row"><button class="primary" onclick="go('mission3')">Lanjut ke Misi 3 ➜</button></div>
+</section>
+
+<section id="mission3" class="screen">
+  <span class="tag">MISI 3 • AMBIL SEBAGIAN</span><h2>Pengurangan Pecahan</h2>
+  <h3>Penyebut sama</h3><p>Kurangkan pembilang, sedangkan penyebut tetap.</p>
+  <div class="visual"><div class="fraction"><span>4</span><span class="bar"></span><span>6</span></div><b>−</b><div class="fraction"><span>1</span><span class="bar"></span><span>6</span></div><b>=</b><div class="fraction"><span>3</span><span class="bar"></span><span>6</span></div></div>
+  <div class="callout">Contoh: <b>4/6 − 1/6 = 3/6</b></div>
+  <h3>Penyebut berbeda</h3><p>Samakan penyebut terlebih dahulu, kemudian kurangkan pembilang.</p>
+  <div class="visual"><div class="fraction"><span>3</span><span class="bar"></span><span>4</span></div><b>−</b><div class="fraction"><span>1</span><span class="bar"></span><span>2</span></div><b>=</b><div class="fraction"><span>3</span><span class="bar"></span><span>4</span></div><b>−</b><div class="fraction"><span>2</span><span class="bar"></span><span>4</span></div><b>=</b><div class="fraction"><span>1</span><span class="bar"></span><span>4</span></div></div>
+  <div class="callout">Contoh: <b>3/4 − 1/2 = 3/4 − 2/4 = 1/4</b></div>
+  <div class="row"><button class="primary" onclick="go('try')">Coba Contoh Interaktif ➜</button></div>
+</section>
+
+<section id="try" class="screen">
+  <span class="tag">LATIHAN BERSAMA</span><h2>Ayo Coba!</h2>
+  <p>Pilih jawaban yang tepat untuk menyelesaikan soal berikut.</p>
+  <div class="visual"><div class="fraction"><span>1</span><span class="bar"></span><span>3</span></div><b>+</b><div class="fraction"><span>1</span><span class="bar"></span><span>6</span></div><b>= ?</b></div>
+  <div class="answer-list">
+    <button onclick="checkTry(this,false)">A. 2/9</button>
+    <button onclick="checkTry(this,true)">B. 1/2</button>
+    <button onclick="checkTry(this,false)">C. 2/6</button>
+  </div>
+  <div id="tryFeedback" class="feedback" aria-live="polite">Pilih salah satu jawaban di atas.</div>
+  <div class="row"><button class="secondary" onclick="go('mission2')">Ulangi Materi</button><button class="primary" onclick="startQuiz()">Mulai Misi Akhir ➜</button></div>
+</section>
+
+<section id="quiz" class="screen">
+  <span class="tag">MISI AKHIR • KUIS</span><h2 id="quizTitle">Selesaikan Misi!</h2>
+  <div class="progress"><span id="progressBar"></span></div>
+  <p id="quizCounter" class="muted">Soal 1 dari 3</p>
+  <h3 id="quizQuestion"></h3>
+  <div id="quizAnswers" class="answer-list"></div>
+  <div id="quizFeedback" class="feedback" aria-live="polite">Pilih jawabanmu.</div>
+  <div class="row spread"><button class="secondary" onclick="go('menu')">Kembali ke Menu</button><button id="nextQuiz" class="primary" onclick="nextQuestion()" disabled>Soal Berikutnya ➜</button></div>
+</section>
+
+<section id="result" class="screen hero">
+  <div class="planet">🏆 ⭐ 🎉</div><span class="tag">MISI SELESAI</span><h2>Hebat, Petualang Pecahan!</h2>
+  <p id="scoreText"></p><p id="scoreMessage">Terus berlatih agar semakin mahir!</p>
+  <div class="row" style="justify-content:center"><button class="primary" onclick="startQuiz()">Ulangi Kuis</button><button class="secondary" onclick="go('summary')">Lihat Rangkuman</button><button class="secondary" onclick="go('menu')">Menu Utama</button></div>
+</section>
+
+<section id="summary" class="screen">
+  <span class="tag">AKHIR PETUALANGAN</span><h2>Rangkuman Pecahan</h2>
+  <ul><li><b>Pembilang</b> menunjukkan bagian yang diambil.</li><li><b>Penyebut</b> menunjukkan jumlah seluruh bagian sama besar.</li><li><b>Pecahan senilai</b> memiliki nilai yang sama.</li><li>Untuk penjumlahan atau pengurangan dengan penyebut sama, hitung pembilang dan pertahankan penyebut.</li><li>Jika penyebut berbeda, samakan penyebut terlebih dahulu.</li></ul>
+  <div class="callout"><b>Terima kasih!</b> Kamu telah menyelesaikan Petualangan Pecahan. Terus berlatih dan sampai jumpa!</div>
+  <div class="row"><button class="primary" onclick="go('menu')">⌂ Kembali ke Menu</button><button class="yellow" onclick="go('home')">Selesai</button></div>
+</section>
+</main>
+<footer>Media Pembelajaran Multimedia Interaktif • Matematika Kelas V SD</footer>
+<script>
+const screens=[...document.querySelectorAll('.screen')];
+function go(id){screens.forEach(s=>s.classList.toggle('active',s.id===id));window.scrollTo({top:0,behavior:'smooth'});}
+function checkTry(btn,correct){document.querySelectorAll('#try .answer-list button').forEach(b=>{b.classList.remove('correct','wrong');b.disabled=true});btn.classList.add(correct?'correct':'wrong');document.getElementById('tryFeedback').textContent=correct?'Hebat, jawabanmu benar! 1/3 + 1/6 = 2/6 + 1/6 = 3/6 = 1/2.':'Belum tepat, ayo periksa kembali. Samakan penyebut menjadi 6 terlebih dahulu.';}
+const questions=[
+{q:'1. Hasil dari 2/7 + 3/7 adalah ....',a:['5/14','5/7','6/7'],c:1,why:'Penyebut sama, jumlahkan pembilang: 2/7 + 3/7 = 5/7.'},
+{q:'2. Hasil dari 5/8 − 1/8 adalah ....',a:['4/8','4/16','6/8'],c:0,why:'Kurangkan pembilang: 5/8 − 1/8 = 4/8.'},
+{q:'3. Hasil dari 1/2 + 1/4 adalah ....',a:['2/6','3/4','1/4'],c:1,why:'Samakan penyebut: 1/2 = 2/4. Jadi 2/4 + 1/4 = 3/4.'}
+];
+let qi=0,score=0,answered=false;
+function startQuiz(){qi=0;score=0;renderQuestion();go('quiz');}
+function renderQuestion(){answered=false;let q=questions[qi];document.getElementById('quizTitle').textContent='Selesaikan Misi!';document.getElementById('quizCounter').textContent=`Soal ${qi+1} dari ${questions.length}`;document.getElementById('progressBar').style.width=(qi/questions.length*100)+'%';document.getElementById('quizQuestion').textContent=q.q;document.getElementById('quizFeedback').textContent='Pilih jawabanmu.';document.getElementById('nextQuiz').disabled=true;document.getElementById('nextQuiz').textContent=qi===questions.length-1?'Lihat Hasil ➜':'Soal Berikutnya ➜';let box=document.getElementById('quizAnswers');box.innerHTML='';q.a.forEach((a,i)=>{let b=document.createElement('button');b.textContent=String.fromCharCode(65+i)+'. '+a;b.onclick=()=>answer(i,b);box.appendChild(b);});}
+function answer(i,btn){if(answered)return;answered=true;let q=questions[qi];let buttons=[...document.querySelectorAll('#quizAnswers button')];buttons.forEach((b,j)=>{b.disabled=true;if(j===q.c)b.classList.add('correct')});if(i===q.c){score++;btn.classList.add('correct');document.getElementById('quizFeedback').textContent='Hebat, jawabanmu benar! '+q.why;}else{btn.classList.add('wrong');document.getElementById('quizFeedback').textContent='Belum tepat. '+q.why;}document.getElementById('nextQuiz').disabled=false;}
+function nextQuestion(){if(qi<questions.length-1){qi++;renderQuestion();}else{document.getElementById('progressBar').style.width='100%';document.getElementById('scoreText').textContent=`Skor kamu: ${score} dari ${questions.length} jawaban benar.`;document.getElementById('scoreMessage').textContent=score===3?'Luar biasa! Semua jawaban benar.':score>=2?'Bagus! Pelajari kembali soal yang belum tepat.':'Tetap semangat! Ayo ulangi materi dan coba lagi.';go('result');}}
+</script>
+</body>
+</html>
